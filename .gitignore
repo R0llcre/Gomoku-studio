@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# builds and bundles
+dist/
+client/dist/
+server/dist/
+release/
+out/
+build/
+
+# runtime data
+server/data/
+*.db
+*.db-shm
+*.db-wal
+
+# environment and local config
+.env
+.env.*.local
+.env.local
+*.local
+
+# logs and coverage
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+coverage/
+*.lcov
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

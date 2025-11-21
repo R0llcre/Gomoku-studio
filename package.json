@@ -1,0 +1,53 @@
+{
+  "name": "tweb",
+  "version": "1.0.0",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:server": "npm --prefix server run build",
+    "start:server": "npm --prefix server run start",
+    "test": "npm --prefix server run test && npm --prefix client run test",
+    "desktop:dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\" \"npm:desktop:electron-dev\"",
+    "desktop:electron-dev": "wait-on http://localhost:5173 && cross-env ELECTRON_DEV=true VITE_API_URL=http://localhost:4000/api electron desktop/main.js",
+    "desktop:build": "npm run build:server && npm --prefix client run build && electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "get-port": "^7.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "cross-env": "^7.0.3",
+    "electron": "^31.2.0",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.gomoku.studio",
+    "productName": "Gomoku Studio",
+    "directories": {
+      "output": "release"
+    },
+    "asarUnpack": ["node_modules/better-sqlite3/**"],
+    "files": [
+      "desktop/**/*",
+      "server/dist/**/*",
+      "client/dist/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
