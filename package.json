@@ -15,7 +15,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "description": "Gomoku Studio · AI 五子棋训练室，带有本地历史记录与跨平台桌面客户端。",
   "dependencies": {
     "better-sqlite3": "^12.4.1",
